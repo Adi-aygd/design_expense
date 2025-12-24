@@ -1,0 +1,94 @@
+### 1. Create User - Alice
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com",
+  "phone": "1234567890"
+}
+
+### 2. Create User - Bob
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "email": "bob@example.com",
+  "phone": "9876543210"
+}
+
+### 3. Create User - Charlie
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{
+  "name": "Charlie",
+  "email": "charlie@example.com",
+  "phone": "5555555555"
+}
+
+### 4. Get All Users
+GET http://localhost:8080/api/users
+
+### 5. Create Expense - EQUAL Split
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "description": "Dinner at restaurant",
+  "amount": 3000.0,
+  "paidByUserId": "REPLACE_WITH_ALICE_ID",
+  "splitType": "EQUAL",
+  "participantUserIds": ["ALICE_ID", "BOB_ID", "CHARLIE_ID"]
+}
+
+### 6. Create Expense - EXACT Split
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "description": "Shopping",
+  "amount": 1500.0,
+  "paidByUserId": "REPLACE_WITH_BOB_ID",
+  "splitType": "EXACT",
+  "participantUserIds": ["ALICE_ID", "BOB_ID", "CHARLIE_ID"],
+  "splitData": {
+    "ALICE_ID": 500.0,
+    "BOB_ID": 700.0,
+    "CHARLIE_ID": 300.0
+  }
+}
+
+### 7. Create Expense - PERCENTAGE Split
+POST http://localhost:8080/api/expenses
+Content-Type: application/json
+
+{
+  "description": "Hotel booking",
+  "amount": 6000.0,
+  "paidByUserId": "REPLACE_WITH_CHARLIE_ID",
+  "splitType": "PERCENTAGE",
+  "participantUserIds": ["ALICE_ID", "BOB_ID", "CHARLIE_ID"],
+  "splitData": {
+    "ALICE_ID": 40.0,
+    "BOB_ID": 35.0,
+    "CHARLIE_ID": 25.0
+  }
+}
+
+### 8. Get Balance for Alice
+GET http://localhost:8080/api/balances/user/REPLACE_WITH_ALICE_ID
+
+### 9. Simplify Debts
+GET http://localhost:8080/api/balances/simplify
+
+### 10. Create Group
+POST http://localhost:8080/api/groups
+Content-Type: application/json
+
+{
+  "name": "Trip to Goa",
+  "memberUserIds": ["ALICE_ID", "BOB_ID", "CHARLIE_ID"],
+  "createdBy": "ALICE_ID"
+}
