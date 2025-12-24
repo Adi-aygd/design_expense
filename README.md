@@ -667,37 +667,29 @@ GET /api/groups/{groupId}
 ### Complete Test Flow
 
 ```bash
-# 1. Create Users
-curl -X POST http://localhost:8080/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Alice","email":"alice@example.com","phone":"1234567890"}'
+# Create Users
+curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Alice","email":"alice@example.com","phone":"1234567890"}'
 
-curl -X POST http://localhost:8080/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Bob","email":"bob@example.com","phone":"9876543210"}'
+curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Bob","email":"bob@example.com","phone":"9876543210"}'
 
-curl -X POST http://localhost:8080/api/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Charlie","email":"charlie@example.com","phone":"5555555555"}'
+curl -X POST http://localhost:8080/api/users -H "Content-Type: application/json" -d '{"name":"Charlie","email":"charlie@example.com","phone":"5555555555"}'
 
-# 2. Get All Users (copy the userIds for next steps)
+# Get All Users
 curl -X GET http://localhost:8080/api/users
 
-# 3. Create Expense with EQUAL Split
-curl -X POST http://localhost:8080/api/expenses \
-  -H "Content-Type: application/json" \
-  -d '{
-    "description": "Dinner",
-    "amount": 3000.0,
-    "paidByUserId": "ALICE_USER_ID",
-    "splitType": "EQUAL",
-    "participantUserIds": ["ALICE_USER_ID", "BOB_USER_ID", "CHARLIE_USER_ID"]
-  }'
+# EQUAL Split
+curl -X POST http://localhost:8080/api/expenses -H "Content-Type: application/json" -d '{"description":"Dinner","amount":3000.0,"paidByUserId":"ALICE_ID","splitType":"EQUAL","participantUserIds":["ALICE_ID","BOB_ID","CHARLIE_ID"]}'
 
-# 4. Check Balance
-curl -X GET http://localhost:8080/api/balances/user/ALICE_USER_ID
+# EXACT Split
+curl -X POST http://localhost:8080/api/expenses -H "Content-Type: application/json" -d '{"description":"Shopping","amount":1500.0,"paidByUserId":"BOB_ID","splitType":"EXACT","participantUserIds":["ALICE_ID","BOB_ID","CHARLIE_ID"],"splitData":{"ALICE_ID":500.0,"BOB_ID":700.0,"CHARLIE_ID":300.0}}'
 
-# 5. Simplify Debts
+# PERCENTAGE Split
+curl -X POST http://localhost:8080/api/expenses -H "Content-Type: application/json" -d '{"description":"Hotel","amount":6000.0,"paidByUserId":"CHARLIE_ID","splitType":"PERCENTAGE","participantUserIds":["ALICE_ID","BOB_ID","CHARLIE_ID"],"splitData":{"ALICE_ID":40.0,"BOB_ID":35.0,"CHARLIE_ID":25.0}}'
+
+# Check Balance
+curl -X GET http://localhost:8080/api/balances/user/ALICE_ID
+
+# Simplify Debts
 curl -X GET http://localhost:8080/api/balances/simplify
 ```
 
